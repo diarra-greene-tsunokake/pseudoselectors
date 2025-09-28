@@ -1,0 +1,135 @@
+
+        /* Base styles for visibility */
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        section { margin-bottom: 30px; padding: 15px; border: 1px solid #ccc; }
+        a { margin-right: 10px; }
+        input { margin-bottom: 10px; padding: 5px; }
+
+        /* === 1. Link-Related Pseudo-Classes === */
+        a:link {
+            color: blue; /* Unvisited links */
+        }
+        a:visited {
+            color: purple; /* Visited links (browser restriction limits styling for privacy) */
+        }
+        a:hover {
+            text-decoration: underline;
+            background-color: lightyellow; /* When mouse is over */
+        }
+        a:active {
+            background-color: yellow;
+            color: black; /* While being clicked */
+        }
+
+        /* === 2. Input & Link Related Pseudo-Classes === */
+        input:focus {
+            border: 2px solid green; /* When field is active/tabbed to */
+            outline: none;
+        }
+        input:enabled {
+            opacity: 1; /* Default state, but here to show contrast */
+            border: 1px solid #aaa;
+        }
+        input:disabled {
+            background: #f0f0f0;
+            color: #aaa;
+            cursor: not-allowed; /* When disabled attribute is present */
+        }
+        input:checked + label {
+            font-weight: bold;
+            color: darkgreen; /* When checkbox/radio is checked */
+        }
+        input:required {
+            border-left: 5px solid red; /* When required attribute is present */
+        }
+        input:optional {
+            border-left: 5px solid lightblue; /* When required is NOT present */
+        }
+        input:read-only {
+            background-color: #f5f5f5; /* When readonly attribute is present */
+            color: #555;
+        }
+        
+        /* :target (Requires an ID to match the URL hash) */
+        #target-box {
+            padding: 15px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+            transition: background 0.5s;
+        }
+        #target-box:target {
+            border: 3px solid red;
+            background-color: #ffe0e0; /* When URL is '...#target-box' */
+        }
+
+
+
+        /* === 3. Position/Number-based Pseudo-Classes === */
+        .child-list li {
+            list-style: none;
+            padding: 5px;
+            margin-bottom: 2px;
+        }
+        .child-list li:first-child {
+            font-weight: bold; /* The very first child element */
+            color: darkred;
+        }
+        .child-list li:last-child {
+            border-bottom: 5px dashed gray; /* The very last child element */
+        }
+        .child-list li:nth-child(2n) { /* Selects the even-numbered children */
+            background: #eee;
+        }
+        
+        /* :first-of-type, :last-of-type, :only-of-type */
+        .type-list p:first-of-type {
+            font-style: italic; /* The first <p> in its parent */
+        }
+        .type-list span:only-of-type {
+             background-color: rgba(101, 101, 173, 0.556); /* If it's the only <span> in its parent */
+        }
+        
+        /* === 4. Relational Pseudo-Classes === */
+        .not-example:not(.no-style) {
+            background: lightblue; /* Selects all elements that do NOT have the class .no-style */
+            padding: 10px;
+            margin-bottom: 5px;
+        }
+        .empty-div:empty {
+            height: 10px;
+            background: red; /* Selects the div with no content/children */
+            margin: 10px 0;
+        }
+         p:last-of-type{
+            border-top: 2px solid green; /* The last <p> in its parent */
+            padding-top: 5px;
+    
+        }
+
+
+
+        /* === 5. Text-related Pseudo-Elements === */
+        .text-example p::first-letter {
+            font-size: 2.5em; /* Styling the first letter (drop cap) */
+            float: left;
+            line-height: 1;
+            margin-right: 5px;
+            color: teal;
+        }
+        .text-example p::first-line {
+            font-variant: small-caps; /* Styling the first line of text */
+            /*normal, small caps and other variants*/
+            font-style: italic;
+            letter-spacing: 4px;
+        }
+
+        /* === 6. Content-related Pseudo-Elements === */
+        .content-example h2::before {
+            content: "✨ "; /* Inserts content BEFORE the element's content */
+            color: gold;
+        }
+        .content-example a::after {
+            content: " 🔗"; /* Inserts content AFTER the element's content */
+            font-size: 0.8em;
+            color: gray;
+        }

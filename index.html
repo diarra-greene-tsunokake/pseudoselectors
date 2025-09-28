@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Pseudo-Class Examples Playground</title>
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+    
+    <h1>Pseudo-Class Examples Playground 🧪</h1>
+
+    <section>
+        <h2>Link States (LVHA)</h2>
+        <a href="styles.css">Unvisited Link (:link)</a>
+        <a href="http://example.com" target="_blank">Visited Link (:visited)</a>
+        <a href="#link">Hover/Active Link (:hover, :active)</a>
+    </section>
+
+    <section id="target-section">
+        <h2>:target Example</h2>
+        <a href="#target-box">Click to Target the Box</a>
+        <div id="target-box">
+            I am the target box. When you click the link, the URL changes to include `#target-box`, and this element gets the red border style.
+        </div>
+    </section>
+
+    <section>
+        <h2>Input & Focus</h2>
+        <input type="text" placeholder="I get focus (:focus)">
+        <br>
+        <input type="text" value="Enabled (:enabled)">
+        <br>
+        <input type="text" disabled value="Disabled (:disabled)">
+        <br>
+        <input type="checkbox" id="c1" checked>
+        <label for="c1">Checked (:checked)</label>
+        <br>
+        <input type="text" required placeholder="Required (:required)">
+        <input type="text" placeholder="Optional (:optional)">
+        <br>
+        <input type="text" readonly value="Read Only (:read-only)">
+    </section>
+
+    <section>
+        <h2>Position & Type</h2>
+        <ul class="child-list">
+            <li>Item 1 (:first-child)</li>
+            <li>Item 2 (:nth-child(2n) - even number)</li>
+            <li>Item 3</li>
+            <li>Item 4 (:nth-child(2n) - even number. This means it selecting the even number of the table/list)</li>
+            <li>Item 5 (:last-child)</li>
+        </ul>
+        
+        <div class="type-list">
+            <p>Paragraph 1 (:first-of-type)</p>
+            <span>Only Span (:only-of-type)</span>
+            <p>Paragraph 2</p>
+            <p>Paragraph 3 (:last-of-type)</p>
+        </div>
+    </section>
+
+    <section class="content-example">
+        <h2>Relational & Text</h2>
+        <div class="not-example">This DIV is styled (:not(.no-style)).</div>
+        <div class="no-style">This DIV is NOT styled.</div>
+        
+        <div class="empty-div"></div>
+        
+        <div class="text-example">
+            <p>This paragraph has a styled first letter and first line, which are **pseudo-elements** applied via `::first-letter` and `::first-line`.</p>
+        </div>
+        
+        <a href="#example">Link with ::after content</a>
+    </section>
+</body>
+</html>
